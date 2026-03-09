@@ -1,0 +1,16 @@
+import type { ReactElement, ReactNode } from 'react';
+import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
+import { AppSidebar } from '@/components/app-sidebar';
+ 
+// Export
+export default function Layout({ children }: { children: ReactNode }): ReactElement {
+    return (
+        <SidebarProvider>
+            <AppSidebar/>
+            <main>
+                <SidebarTrigger/>
+                { children }
+            </main>
+        </SidebarProvider>
+    );
+}
